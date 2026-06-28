@@ -1,7 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
 import type { ComponentPropsWithoutRef } from "react";
 import { HighscoresPage } from "./HighscoresPage";
-import { useHighscoresStore } from "./store/highscoresStore";
+import * as getHighscoresModule from "./api/getHighscores";
+import type { HighscoreEntry } from "./types";
 
 vi.mock("framer-motion", () => ({
   motion: {
@@ -11,18 +12,25 @@ vi.mock("framer-motion", () => ({
   },
 }));
 
+vi.mock("@tanstack/react-router", () => ({
+  Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
+}));
+
+function mockHighscores(entries: HighscoreEntry[]) {
+  vi.spyOn(getHighscoresModule, "useHighscores").mockReturnValue({
+    data: entries,
+    isLoading: false,
+  } as ReturnType<typeof getHighscoresModule.useHighscores>);
+}
+
 describe("/highscores route", () => {
-  beforeEach(() => {
-    useHighscoresStore.setState({ highscores: [] });
-  });
+  afterEach(() => vi.restoreAllMocks());
 
   it("renders seeded highscores in descending score order", async () => {
-    useHighscoresStore.setState({
-      highscores: [
-        { score: 120, date: "2026-05-01T00:00:00.000Z" },
-        { score: 420, date: "2026-05-02T00:00:00.000Z" },
-      ],
-    });
+    mockHighscores([
+      { id: "1", score: 420, recordedAt: new Date("2026-05-02T00:00:00.000Z") },
+      { id: "2", score: 120, recordedAt: new Date("2026-05-01T00:00:00.000Z") },
+    ]);
 
     render(<HighscoresPage />);
 

@@ -13,4 +13,12 @@ export default defineConfig({
     tailwindcss(),
     react(),
   ],
+  server: {
+    proxy: {
+      "/highscores": {
+        target: "http://localhost:5003",
+        changeOrigin: true,
+      },
+    },
+  },
 });

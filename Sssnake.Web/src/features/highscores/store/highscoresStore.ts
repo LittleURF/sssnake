@@ -12,15 +12,10 @@ export interface HighscoresStore {
 
 export const useHighscoresStore = create<HighscoresStore>((set) => ({
   highscores: [],
-  submitScore: (score) =>
-    set((state) => {
-      const entry: HighscoreEntry = {
-        score,
-        date: new Date().toISOString(),
-      };
-
-      return { highscores: [...state.highscores, entry] };
-    }),
+  submitScore: (score) => {
+    const entry: HighscoreEntry = { score, date: new Date().toISOString() };
+    set((state) => ({ highscores: [...state.highscores, entry] }));
+  },
 }));
 
 export const selectLatestScore = (store: HighscoresStore) =>

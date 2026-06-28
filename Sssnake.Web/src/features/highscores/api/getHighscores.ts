@@ -1,22 +1,32 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { api } from "../../../lib/apiClient";
+import type { HighscoreEntry } from "../types";
 
-interface HighscoreDto {
+interface HighscoreEntryDto {
+  id: string;
   score: number;
-  date: string;
+  recordedAt: string;
 }
 
-const getHighscores = (): Promise<HighscoreDto[]> => {
-  return api.get("/highscores");
-};
-export const getHighscoresQueryOptions = () => {
-  return queryOptions({
+interface HighscoreResponse {
+  entries: HighscoreEntryDto[];
+}
+
+function toHighscoreEntry(dto: HighscoreEntryDto): HighscoreEntry {
+  return { ...dto, recordedAt: new Date(dto.recordedAt) };
+}
+
+const getHighscores = (): Promise<HighscoreEntry[]> =>
+  api
+    .get<HighscoreResponse>("/highscores")
+    .then((r) => r.data.entries.map(toHighscoreEntry));
+
+export const getHighscoresQueryOptions = () =>
+  queryOptions({
     queryKey: ["highscores"],
     queryFn: getHighscores,
-    select: (highscoreDtos) => highscoreDtos.map((h) => h),
+    gcTime: 50000,
+    staleTime: 50000,
   });
-};
 
-export const useHighscores = () => {
-  return useQuery(getHighscoresQueryOptions());
-};
+export const useHighscores = () => useQuery(getHighscoresQueryOptions());

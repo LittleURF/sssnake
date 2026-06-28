@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { twMergeExtended } from "../../../lib/tw";
-import type { HighscoreEntry } from "../store/highscoresStore";
+import type { HighscoreEntry } from "../types";
 import { RankBadge } from "./RankBadge";
 import { RANK_COLORS } from "../consts";
 
@@ -10,7 +10,7 @@ export function ScoreRow({
 }: {
   entry: HighscoreEntry;
   rank: number;
-}) {
+}){
   const isTop3 = rank <= 3;
   return (
     <motion.li
@@ -37,14 +37,14 @@ export function ScoreRow({
       </span>
 
       <span className="font-body text-xs text-text-muted">
-        {formatDate(entry.date)}
+        {formatDate(entry.recordedAt)}
       </span>
     </motion.li>
   );
 }
 
-function formatDate(isoString: string): string {
-  return new Date(isoString).toLocaleDateString(undefined, {
+function formatDate(date: Date): string {
+  return date.toLocaleDateString(undefined, {
     year: "numeric",
     month: "short",
     day: "numeric",

@@ -1,11 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { useHighscoresStore } from "./store/highscoresStore";
 import { Button } from "../../components/Button/Button";
 import { ScoreRow } from "./components/ScoreRow";
+import { useHighscores } from "./api/getHighscores";
 
 export function HighscoresPage() {
-  const highscores = useHighscoresStore((s) => s.highscores);
-  const highscoresSorted = highscores.sort((a, b) => b.score - a.score);
+  const { data: highscores = [], isLoading } = useHighscores();
 
   return (
     <div className="flex flex-col items-center gap-6 pt-10 w-full max-w-sm px-4">
@@ -13,7 +12,9 @@ export function HighscoresPage() {
         Highscores
       </h2>
 
-      {highscores.length === 0 ? (
+      {isLoading ? (
+        <p className="font-body text-text-muted text-sm">Loading…</p>
+      ) : highscores.length === 0 ? (
         <div className="flex flex-col items-center gap-6 py-8">
           <p className="font-body text-text-muted text-sm">
             No scores yet. Play a game!
@@ -23,13 +24,11 @@ export function HighscoresPage() {
           </Link>
         </div>
       ) : (
-        <>
-          <ol className="w-full flex flex-col gap-2">
-            {highscoresSorted.map((entry, i) => (
-              <ScoreRow key={entry.date} entry={entry} rank={i + 1} />
-            ))}
-          </ol>
-        </>
+        <ol className="w-full flex flex-col gap-2">
+          {highscores.map((entry, i) => (
+            <ScoreRow key={entry.id} entry={entry} rank={i + 1} />
+          ))}
+        </ol>
       )}
     </div>
   );

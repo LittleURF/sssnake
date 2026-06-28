@@ -9,7 +9,7 @@ export function GameSession({
 }: {
   isGameOver: boolean;
   onGameOver: () => void;
-}) {
+}){
   const [showCountdown, setShowCountdown] = useState(true);
 
   return (

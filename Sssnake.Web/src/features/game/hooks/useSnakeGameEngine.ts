@@ -10,6 +10,7 @@ import {
 } from "../game.utils";
 import type { Pos } from "../game.utils";
 import { useHighscoresStore } from "../../highscores/store/highscoresStore";
+import { useAddHighscore } from "../../highscores/api/addHighscore";
 
 const DEFAULT_MAP: Cell[][] = [
   ["w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w"],
@@ -63,6 +64,7 @@ export function useSnakeGameEngine({
   onGameOver,
 }: UseSnakeGameEngineOptions) {
   const submitScore = useHighscoresStore((s) => s.submitScore);
+  const { mutate: submitScoreToApi } = useAddHighscore();
 
   const [map, setMap] = useState<Cell[][]>(() => {
     const food = randomEmptyCell(DEFAULT_MAP);
@@ -87,6 +89,7 @@ export function useSnakeGameEngine({
 
     if (isWallCollision || isSelfCollision) {
       submitScore(score);
+      submitScoreToApi(score);
       onGameOver();
       return;
     }
