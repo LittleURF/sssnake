@@ -36,7 +36,7 @@ namespace Sssnake.Api
                     "Set it via user secrets (development) or the CONNECTIONSTRINGS__DEFAULTCONNECTION environment variable (production).");
 
             builder.Services.AddDbContext<AppDbContext>(options =>
-                options.UseSqlServer(connectionString));
+                options.UseNpgsql(connectionString));
 
             builder.Services.AddScoped<IHighscoreRepository, HighscoreRepository>();
             builder.Services.AddScoped<IHighscoreService, HighscoreService>();

@@ -8,7 +8,7 @@ public sealed class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbConte
     public AppDbContext CreateDbContext(string[] args)
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseSqlServer("Server=(localdb)\\mssqllocaldb;Database=SssnakeDb;Trusted_Connection=True;")
+            .UseNpgsql("Host=localhost;Database=sssnake;Username=postgres;Password=admin")
             .Options;
 
         return new AppDbContext(options);
